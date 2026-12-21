@@ -1,0 +1,42 @@
+name: Maher CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  checks:
+    name: Syntax and site checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Syntax check portfolio.js
+        run: node --check portfolio.js
+
+      - name: Syntax check cv-export.js
+        run: node --check cv-export.js
+
+      - name: Syntax check admin/admin.js
+        run: node --check admin/admin.js
+
+      - name: Site checks
+        run: python3 scripts/check_site.py
