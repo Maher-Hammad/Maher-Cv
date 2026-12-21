@@ -1,0 +1,442 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Admin Dashboard — Maher Hammad Portfolio</title>
+    <link rel="stylesheet" href="admin.css" />
+    <script defer src="admin.js"></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a href="../" class="brand" dir="ltr">
+          <span class="brand-mark">MH<span>.</span></span>
+          <small data-en="Admin" data-ar="الإدارة">Admin</small>
+        </a>
+        <div class="topbar-actions">
+          <button type="button" id="langToggle" class="btn btn-quiet">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+              <path d="M2 12h20" />
+            </svg>
+            <span>العربية</span>
+          </button>
+          <a href="../" class="btn btn-quiet" id="viewSiteLink">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M7 7h10v10" />
+              <path d="M7 17 17 7" />
+            </svg>
+            <span data-en="View site" data-ar="عرض الموقع">View site</span>
+          </a>
+          <button type="button" id="logoutBtn" class="btn btn-outline hidden">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+            <span data-en="Sign out" data-ar="تسجيل الخروج">Sign out</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main class="wrap main-area">
+      <!-- Login View -->
+      <section id="loginView" class="login-shell" aria-labelledby="loginTitle">
+        <div class="login-card">
+          <div class="login-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+              <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+            </svg>
+          </div>
+          <h1 id="loginTitle" data-en="Portfolio Admin" data-ar="لوحة إدارة الموقع">Portfolio Admin</h1>
+          <p
+            class="muted"
+            data-en="Sign in to choose the active layout style for the portfolio."
+            data-ar="سجّل الدخول لاختيار التصميم الافتراضي للموقع."
+          >
+            Sign in to choose the active layout style for the portfolio.
+          </p>
+
+          <form id="loginForm" novalidate>
+            <div class="field">
+              <label for="username" data-en="Username" data-ar="اسم المستخدم">Username</label>
+              <input
+                id="username"
+                name="username"
+                type="text"
+                autocomplete="username"
+                autocapitalize="none"
+                spellcheck="false"
+                required
+                dir="ltr"
+              />
+            </div>
+
+            <div class="field">
+              <label for="password" data-en="Password" data-ar="كلمة المرور">Password</label>
+              <div class="password-wrap">
+                <input
+                  id="password"
+                  name="password"
+                  type="password"
+                  autocomplete="current-password"
+                  required
+                  dir="ltr"
+                />
+                <button
+                  type="button"
+                  id="togglePassword"
+                  class="icon-btn"
+                  aria-label="Show password"
+                  aria-pressed="false"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true" id="eyeOpen">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg viewBox="0 0 24 24" aria-hidden="true" id="eyeClosed" class="hidden">
+                    <path d="m2 2 20 20" />
+                    <path d="M6.71 6.71C4.12 8.43 2 12 2 12s3 7 10 7c1.82 0 3.4-.46 4.77-1.15" />
+                    <path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68" />
+                    <path d="M9.88 9.88a3 3 0 1 0 4.24 4.24" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div id="loginError" class="alert alert-error hidden" role="alert"></div>
+
+            <button type="submit" id="loginSubmit" class="btn btn-primary btn-block">
+              <span data-en="Sign in" data-ar="تسجيل الدخول">Sign in</span>
+            </button>
+          </form>
+
+          <a href="../" class="back-link">
+            <span data-en="Back to portfolio" data-ar="العودة إلى الموقع">Back to portfolio</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Dashboard View -->
+      <section id="dashboardView" class="dashboard hidden" aria-labelledby="dashTitle">
+        <div class="dash-header">
+          <div>
+            <p class="eyebrow" data-en="Appearance Settings" data-ar="إعدادات المظهر">
+              Appearance Settings
+            </p>
+            <h1 id="dashTitle" data-en="Portfolio Style Manager" data-ar="إدارة تصميم الموقع">
+              Portfolio Style Manager
+            </h1>
+            <p
+              class="muted"
+              data-en="Pick the default layout visitors see when opening the portfolio. Changes apply immediately in this browser."
+              data-ar="اختر التصميم الافتراضي الذي يظهر عند فتح الموقع. تُطبّق التغييرات فوراً في هذا المتصفح."
+            >
+              Pick the default layout visitors see when opening the portfolio. Changes apply immediately in
+              this browser.
+            </p>
+          </div>
+          <div class="dash-cta">
+            <a href="../" class="btn btn-primary">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M7 7h10v10" />
+                <path d="M7 17 17 7" />
+              </svg>
+              <span data-en="Open live site" data-ar="فتح الموقع">Open live site</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="status-card" aria-live="polite">
+          <div class="status-info">
+            <span class="status-dot" aria-hidden="true"></span>
+            <div>
+              <div class="status-label" data-en="Active default style" data-ar="التصميم الافتراضي الحالي">
+                Active default style
+              </div>
+              <div class="status-value">
+                <strong id="activeStyleName">Executive</strong>
+                <span id="activeSourceBadge" class="badge badge-neutral">site-config.json</span>
+              </div>
+            </div>
+          </div>
+          <div class="status-actions">
+            <button type="button" id="resetOverrideBtn" class="btn btn-outline hidden">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                <path d="M3 3v5h5" />
+              </svg>
+              <span data-en="Reset to repo default" data-ar="العودة لإعداد المستودع">
+                Reset to repo default
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <div class="style-grid" role="list">
+          <!-- Executive -->
+          <article class="style-card" data-card-layout="executive" role="listitem">
+            <div class="preview preview-executive" aria-hidden="true">
+              <div class="p-bar">
+                <span></span>
+                <i></i>
+              </div>
+              <div class="p-body">
+                <div class="p-col">
+                  <b></b>
+                  <u></u>
+                  <u></u>
+                  <em></em>
+                </div>
+                <div class="p-photo"></div>
+              </div>
+              <div class="p-stats"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="style-meta">
+              <div class="style-title-row">
+                <h2 data-en="Executive" data-ar="التنفيذي (Executive)">Executive</h2>
+                <span class="active-pill hidden" data-en="Active" data-ar="مفعّل">Active</span>
+              </div>
+              <p
+                class="muted"
+                data-en="Crisp white split-screen layout with royal blue accents, hero portrait card, and horizontal stat strip."
+                data-ar="تصميم أبيض أنيق بشاشة مقسمة ولمسات زرقاء ملكية مع بطاقة صورة شخصية وشريط إحصاءات أفقي."
+              >
+                Crisp white split-screen layout with royal blue accents, hero portrait card, and horizontal
+                stat strip.
+              </p>
+              <div class="tag-row">
+                <span data-en="Light" data-ar="فاتح">Light</span>
+                <span data-en="Split-screen" data-ar="شاشة مقسمة">Split-screen</span>
+                <span data-en="Modern" data-ar="عصري">Modern</span>
+              </div>
+              <div class="card-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary activate-btn"
+                  data-select-layout="executive"
+                >
+                  <span data-en="Activate" data-ar="تفعيل">Activate</span>
+                </button>
+                <a href="../?layout=executive" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                  <span data-en="Preview" data-ar="معاينة">Preview</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Bento -->
+          <article class="style-card" data-card-layout="bento" role="listitem">
+            <div class="preview preview-bento" aria-hidden="true">
+              <div class="p-bar">
+                <span></span>
+                <i></i>
+              </div>
+              <div class="p-body">
+                <div class="p-photo"></div>
+                <div class="p-col">
+                  <b></b>
+                  <u></u>
+                  <em></em>
+                </div>
+              </div>
+              <div class="p-stats"><span></span><span></span><span></span><span></span></div>
+            </div>
+            <div class="style-meta">
+              <div class="style-title-row">
+                <h2 data-en="Bento" data-ar="بنتو الداكن (Bento)">Bento</h2>
+                <span class="active-pill hidden" data-en="Active" data-ar="مفعّل">Active</span>
+              </div>
+              <p
+                class="muted"
+                data-en="Dark dashboard aesthetic with modular cards, mint highlights, and a structured two-column timeline."
+                data-ar="تصميم داكن بأسلوب لوحة معلومات وبطاقات منظمة ولمسات نعناعية وجدول زمني بعمودين."
+              >
+                Dark dashboard aesthetic with modular cards, mint highlights, and a structured two-column
+                timeline.
+              </p>
+              <div class="tag-row">
+                <span data-en="Dark" data-ar="داكن">Dark</span>
+                <span data-en="Modular grid" data-ar="شبكة بطاقات">Modular grid</span>
+                <span data-en="Dashboard" data-ar="لوحة معلومات">Dashboard</span>
+              </div>
+              <div class="card-actions">
+                <button type="button" class="btn btn-primary activate-btn" data-select-layout="bento">
+                  <span data-en="Activate" data-ar="تفعيل">Activate</span>
+                </button>
+                <a href="../?layout=bento" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                  <span data-en="Preview" data-ar="معاينة">Preview</span>
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Editorial -->
+          <article class="style-card" data-card-layout="editorial" role="listitem">
+            <div class="preview preview-editorial" aria-hidden="true">
+              <div class="p-bar">
+                <span></span>
+                <i></i>
+              </div>
+              <div class="p-body">
+                <div class="p-side">
+                  <div class="p-avatar"></div>
+                  <b></b>
+                  <u></u>
+                  <u></u>
+                  <u></u>
+                </div>
+                <div class="p-main">
+                  <b></b>
+                  <u></u>
+                  <u></u>
+                  <s></s>
+                  <u></u>
+                  <u></u>
+                </div>
+              </div>
+            </div>
+            <div class="style-meta">
+              <div class="style-title-row">
+                <h2 data-en="Editorial" data-ar="التحريري (Editorial)">Editorial</h2>
+                <span class="active-pill hidden" data-en="Active" data-ar="مفعّل">Active</span>
+              </div>
+              <p
+                class="muted"
+                data-en="Warm paper résumé layout with serif typography, sticky profile sidebar, and career timeline first."
+                data-ar="تصميم سيرة ذاتية دافئ بخط سيريف وشريط جانبي ثابت مع عرض الخبرة المهنية أولاً."
+              >
+                Warm paper résumé layout with serif typography, sticky profile sidebar, and career timeline
+                first.
+              </p>
+              <div class="tag-row">
+                <span data-en="Warm paper" data-ar="ورقي دافئ">Warm paper</span>
+                <span data-en="Sidebar CV" data-ar="شريط جانبي">Sidebar CV</span>
+                <span data-en="Serif" data-ar="كلاسيكي">Serif</span>
+              </div>
+              <div class="card-actions">
+                <button
+                  type="button"
+                  class="btn btn-primary activate-btn"
+                  data-select-layout="editorial"
+                >
+                  <span data-en="Activate" data-ar="تفعيل">Activate</span>
+                </button>
+                <a href="../?layout=editorial" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+                  <span data-en="Preview" data-ar="معاينة">Preview</span>
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Global publish card -->
+        <section class="publish-card" aria-labelledby="publishTitle">
+          <div class="publish-top">
+            <div>
+              <h2 id="publishTitle" data-en="Publish globally (site-config.json)" data-ar="نشر للجميع (site-config.json)">
+                Publish globally (site-config.json)
+              </h2>
+              <p
+                class="muted"
+                data-en="Because this portfolio is hosted statically on GitHub Pages, activating a style saves it immediately in this browser. Commit the updated site-config.json to main so every visitor sees the new default."
+                data-ar="لأن الموقع مستضاف بشكل ثابت على GitHub Pages، يُحفظ الاختيار فوراً في هذا المتصفح. قم بحفظ ودفع ملف site-config.json إلى فرع main ليراه جميع الزوار."
+              >
+                Because this portfolio is hosted statically on GitHub Pages, activating a style saves it
+                immediately in this browser. Commit the updated site-config.json to main so every visitor
+                sees the new default.
+              </p>
+            </div>
+            <div class="publish-buttons">
+              <button type="button" id="downloadConfigBtn" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 15V3" />
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <path d="m7 10 5 5 5-5" />
+                </svg>
+                <span data-en="Download JSON" data-ar="تحميل JSON">Download JSON</span>
+              </button>
+              <button type="button" id="copyConfigBtn" class="btn btn-outline">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2" />
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2" />
+                </svg>
+                <span data-en="Copy JSON" data-ar="نسخ JSON">Copy JSON</span>
+              </button>
+            </div>
+          </div>
+
+          <pre class="code-box" dir="ltr"><code id="configPreview"></code></pre>
+
+          <details class="github-panel">
+            <summary
+              data-en="Publish directly to GitHub (optional, requires collaborator token)"
+              data-ar="النشر مباشرة إلى GitHub (اختياري، يتطلب رمز وصول)"
+            >
+              Publish directly to GitHub (optional, requires collaborator token)
+            </summary>
+            <form id="githubForm" class="github-form">
+              <div class="form-row">
+                <div class="field">
+                  <label for="ghRepo" data-en="Repository" data-ar="المستودع">Repository</label>
+                  <input id="ghRepo" type="text" value="Maher-Hammad/Maher-Cv" dir="ltr" required />
+                </div>
+                <div class="field">
+                  <label for="ghBranch" data-en="Branch" data-ar="الفرع">Branch</label>
+                  <input id="ghBranch" type="text" value="main" dir="ltr" required />
+                </div>
+              </div>
+              <div class="field">
+                <label for="ghToken" data-en="GitHub Personal Access Token (contents: write)" data-ar="رمز GitHub الشخصي (صلاحية كتابة)">
+                  GitHub Personal Access Token (contents: write)
+                </label>
+                <input
+                  id="ghToken"
+                  type="password"
+                  autocomplete="off"
+                  placeholder="github_pat_..."
+                  dir="ltr"
+                  required
+                />
+                <small
+                  class="muted"
+                  data-en="Used only for this request and never saved to local storage or git."
+                  data-ar="يُستخدم لهذا الطلب فقط ولا يُحفظ في المتصفح أو المستودع."
+                >
+                  Used only for this request and never saved to local storage or git.
+                </small>
+              </div>
+              <div id="ghStatus" class="alert hidden" role="status"></div>
+              <button type="submit" id="ghPublishBtn" class="btn btn-primary">
+                <span data-en="Commit site-config.json to main" data-ar="حفظ site-config.json في main">
+                  Commit site-config.json to main
+                </span>
+              </button>
+            </form>
+          </details>
+        </section>
+
+        <p class="security-note">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+          </svg>
+          <span
+            data-en="Security note: No plaintext password is stored in this repository (salted PBKDF2-SHA256 verification). Because GitHub Pages is static, client-side login gates the UI only; GitHub permissions protect commits to main."
+            data-ar="ملاحظة أمنية: لا تُخزَّن كلمة المرور كنص صريح في المستودع. وبما أن GitHub Pages استضافة ثابتة، فالدخول هنا يحمي الواجهة فقط، بينما صلاحيات GitHub تحمي التعديلات على فرع main."
+          >
+            Security note: No plaintext password is stored in this repository (salted PBKDF2-SHA256
+            verification). Because GitHub Pages is static, client-side login gates the UI only; GitHub
+            permissions protect commits to main.
+          </span>
+        </p>
+      </section>
+    </main>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+  </body>
+</html>
